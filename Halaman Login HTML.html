@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masuk | Laundry Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #0284c7;
+  --primary-dark: #075985;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --green: #10b981;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  color: var(--ink);
+  background: #fff;
+  min-height: 100vh;
+  padding: 22px 2px 40px;
+}
+a { color: var(--primary); text-decoration: none; font-weight: 600; }
+a:hover { text-decoration: underline; }
+button { font-family: inherit; cursor: pointer; }
+svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); display: inline-block; flex-shrink: 0; }
+
+/* ===== Top bar ===== */
+.topbar { max-width: 1296px; margin: 0 auto 18px; padding: 0 28px; display: flex; justify-content: space-between; align-items: center; }
+.back { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; color: var(--primary-dark); }
+.status { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; color: #334155; border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px; background: #fff; box-shadow: 0 1px 2px rgba(15,23,42,.05); }
+
+/* ===== Card ===== */
+.card {
+  max-width: 1296px; margin: 0 auto;
+  display: grid; grid-template-columns: 529fr 767fr;
+  min-height: 713px;
+  border-radius: 14px; overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 50px rgba(15,23,42,.12);
+}
+
+/* ===== Panel kiri ===== */
+.left {
+  color: #fff; padding: 38px 40px 36px 27px; display: flex; flex-direction: column;
+  background:
+    radial-gradient(circle at 18% 28%, rgba(20,140,190,.85) 0%, rgba(20,140,190,0) 48%),
+    linear-gradient(160deg, #0a6a9c 0%, #07496b 55%, #05364f 100%);
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.logo { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, #38bdf8, #0ea5e9); color: #fff; display: grid; place-items: center; font-size: 21px; box-shadow: 0 4px 12px rgba(14,165,233,.35); }
+.brand b { display: block; font-size: 16px; font-weight: 700; line-height: 1.2; }
+.brand small { font-size: 8.5px; letter-spacing: .14em; color: #bae6fd; font-weight: 600; }
+.pill { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-top: 32px; font-size: 10.5px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18); padding: 5px 12px; border-radius: 999px; }
+.left h1 { font-size: 26px; line-height: 1.27; font-weight: 700; margin-top: 12px; letter-spacing: -.01em; }
+.left h1 span { color: #67e8f9; }
+.left > p { margin-top: 8px; font-size: 13px; line-height: 1.6; color: #cde6f2; max-width: 360px; }
+.features { margin-top: 30px; display: grid; gap: 10px; }
+.feature { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 12px; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.14); }
+.feature .ic { width: 30px; height: 30px; border-radius: 8px; background: rgba(45,212,191,.22); color: #5eead4; display: grid; place-items: center; font-size: 15px; }
+.feature b { font-size: 12.5px; font-weight: 600; display: block; line-height: 1.3; }
+.feature span { font-size: 11px; color: #bcd9e8; line-height: 1.3; display: block; margin-top: 1px; max-width: 300px; }
+.stats { margin-top: auto; padding-top: 26px; border-top: 1px solid rgba(255,255,255,.18); display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 11px; color: #d3e8f3; flex-wrap: wrap; }
+.stats strong { font-size: 14px; color: #fff; font-weight: 700; }
+.stats .star { color: #facc15; }
+.stats i { width: 1px; height: 14px; background: rgba(255,255,255,.25); }
+
+/* ===== Panel kanan ===== */
+.right { padding: 38px 37px 36px 44px; background: #fff; display: flex; flex-direction: column; }
+.head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.head h2 { font-size: 21px; font-weight: 700; letter-spacing: -.01em; line-height: 1.25; }
+.head p { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.head p b { color: var(--primary-dark); }
+.ssl { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; color: #047857; border: 1px solid #a7f3d0; background: #f0fdf9; padding: 5px 11px; border-radius: 999px; white-space: nowrap; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 20px 0; }
+.head + hr { margin: 16px 0 18px; }
+
+.tabs { display: grid; grid-template-columns: 1fr 1fr; background: #f1f5f9; border: 1px solid var(--line); border-radius: 11px; padding: 4px; }
+.tab { border: 0; background: transparent; height: 36px; border-radius: 8px; font-size: 12.5px; font-weight: 600; color: #475569; display: flex; justify-content: center; align-items: center; gap: 8px; }
+.tab.active { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(15,23,42,.12); }
+
+.demo-head { display: flex; justify-content: space-between; align-items: center; margin: 22px 0 10px; font-size: 9.5px; letter-spacing: .05em; color: #94a3b8; font-weight: 600; }
+.demo-head a { font-size: 11px; letter-spacing: 0; }
+.roles { display: flex; gap: 8px; flex-wrap: wrap; }
+.role { text-align: left; background: #f8fafc; border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; min-width: 76px; }
+.role b { font-size: 11px; display: flex; justify-content: space-between; align-items: center; gap: 8px; line-height: 1.3; }
+.role b::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--c); }
+.role small { font-size: 9px; color: var(--muted); display: block; margin-top: 2px; }
+.role.active { background: #eff8ff; border-color: #bae6fd; }
+
+.field { margin-top: 15px; }
+.demo-head + .roles + form .field:first-child { margin-top: 23px; }
+.label { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 600; margin-bottom: 7px; }
+.label a { font-size: 11px; }
+.input { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); background: #f8fafc; border-radius: 9px; padding: 0 14px; height: 40px; color: #64748b; font-size: 15px; }
+.input:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(2,132,199,.15); background: #fff; }
+.input input { flex: 1; border: 0; background: transparent; outline: 0; font: inherit; font-size: 12.5px; color: var(--ink); height: 100%; min-width: 0; }
+.input button { border: 0; background: transparent; color: #94a3b8; font-size: 16px; display: grid; place-items: center; }
+.input button:hover { color: var(--ink); }
+
+.remember { display: flex; justify-content: space-between; align-items: center; margin-top: 17px; font-size: 11px; color: #334155; }
+.remember label { display: flex; align-items: center; gap: 9px; cursor: pointer; }
+.remember input { width: 15px; height: 15px; accent-color: #0284c7; }
+.remember small { font-size: 9.5px; color: #94a3b8; display: flex; align-items: center; gap: 5px; }
+.remember small .dot { width: 5px; height: 5px; }
+
+.btn { width: 100%; height: 40px; border-radius: 9px; border: 0; font-size: 12.5px; font-weight: 600; display: flex; justify-content: center; align-items: center; gap: 8px; transition: filter .15s, transform .05s; }
+.btn:active { transform: translateY(1px); }
+.btn-primary { margin-top: 20px; background: #0284c7; color: #fff; box-shadow: 0 5px 14px rgba(2,132,199,.28); }
+.btn-primary:hover { filter: brightness(1.07); }
+.btn-primary[disabled] { opacity: .7; cursor: wait; }
+.or { display: flex; align-items: center; gap: 14px; margin: 16px 0; font-size: 9.5px; letter-spacing: .08em; color: #94a3b8; font-weight: 600; }
+.or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.btn-wa { background: #ecfdf5; border: 1px solid #a7f3d0; color: #047857; }
+.btn-wa:hover { background: #d1fae5; }
+.wa-ic { width: 20px; height: 20px; border-radius: 50%; background: #059669; color: #fff; display: grid; place-items: center; font-size: 11px; }
+
+.register { text-align: center; font-size: 11px; color: var(--muted); margin-top: 18px; }
+.register a { font-size: 11px; }
+.foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 10.5px; color: var(--muted); margin-top: auto; }
+.foot span, .foot a { display: inline-flex; align-items: center; gap: 8px; }
+.foot a { color: var(--primary-dark); font-weight: 700; font-size: 10.5px; }
+.right hr:last-of-type { margin: 22px 0 17px; }
+
+.alert { margin-top: 14px; padding: 10px 14px; border-radius: 9px; font-size: 12px; display: none; }
+.alert.show { display: block; }
+.alert.err { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+.alert.ok { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* ===== Mobile ===== */
+@media (max-width: 900px) {
+  body { padding: 16px 12px; }
+  .topbar { padding: 0 4px; }
+  .card { grid-template-columns: 1fr; min-height: 0; }
+  .left { padding: 28px 22px; }
+  .left h1 { font-size: 23px; }
+  .stats { margin-top: 24px; }
+  .right { padding: 28px 22px 24px; }
+  .head { flex-direction: column; }
+  .foot { margin-top: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="back" href="index.html"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Kembali ke Beranda</a>
+  <span class="status"><i class="dot"></i> Sistem Sanitasi &amp; Server Aktif</span>
+</div>
+
+<main class="card">
+  <!-- Panel kiri -->
+  <section class="left">
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="3"/><path d="M4 7h16"/><circle cx="12" cy="14" r="4"/><path d="M10.3 14.2c.8-.8 2-.8 3.4 0M7.5 4.7h.01M10 4.7h.01"/></svg></div>
+      <div><b>Laundry Digital</b><small>SMART FABRIC CARE</small></div>
+    </div>
+    <span class="pill"><i class="dot"></i> Sistem Pelacakan IoT Aktif &amp; Teruji</span>
+    <h1>Laundry Bersih, Higienis &amp;<br><span>Terlacak Real-Time.</span></h1>
+    <p>Transformasi perawatan kain berstandar laboratorium higienis. Masuk untuk mengelola operasional laundry atau cek status pesanan cucian Anda.</p>
+
+    <div class="features">
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M8 9h6v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1z"/><path d="M9 9V6h4v3M13 6h3"/><path d="M19 3v3M17.5 4.5h3M20 9v.01"/></svg></div>
+        <div><b>1 Mesin 1 Pelanggan</b><span>Pakaian steril 100%, tanpa campur cucian pelanggan lain.</span></div>
+      </div>
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <div><b>Notifikasi WhatsApp Otomatis</b><span>Update langsung tiap tahap cuci, jemur, setrika &amp; nota digital.</span></div>
+      </div>
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div>
+        <div><b>Pelacakan Real-Time &amp; QR Code</b><span>Dokumentasi foto kondisi awal pakaian dan lacak posisi batch.</span></div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <span><strong>10.000+</strong> Pelanggan Aktif</span><i></i>
+      <span><strong style="color:#facc15">4.9</strong> <span class="star">★</span> 3.420+ Ulasan</span><i></i>
+      <span style="display:inline-flex;gap:6px;align-items:center"><svg viewBox="0 0 24 24" style="color:#5eead4;font-size:16px"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg> ISO 9001</span>
+    </div>
+  </section>
+
+  <!-- Panel kanan -->
+  <section class="right">
+    <div class="head">
+      <div>
+        <h2>Selamat Datang Kembali</h2>
+        <p>Masuk ke akun <b>Laundry Digital</b> Anda untuk melanjutkan.</p>
+      </div>
+      <span class="ssl"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> SSL 256-bit TLS</span>
+    </div>
+    <hr>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" role="tab" data-mode="staf" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M15 9h3M15 13h3M6 17c.5-1.5 1.7-2 3-2s2.5.5 3 2"/></svg> Masuk sebagai Staf</button>
+      <button class="tab" role="tab" data-mode="pelanggan" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg> Masuk sebagai Pelanggan</button>
+    </div>
+
+    <div class="demo-head"><span>PILIH ROLE DEMO (1-KLIK ISI)</span><a href="#" id="simulasi">Klik untuk simulasi</a></div>
+    <div class="roles" id="roles">
+      <button type="button" class="role active" data-id="kasir@laundrydigital.id" data-mode="staf" style="--c:#0ea5e9"><b>Kasir</b><small>Order &amp; POS</small></button>
+      <button type="button" class="role" data-id="operator@laundrydigital.id" data-mode="staf" style="--c:#10b981"><b>Operator</b><small>Washer &amp; QC</small></button>
+      <button type="button" class="role" data-id="owner@laundrydigital.id" data-mode="staf" style="--c:#6366f1"><b>Owner</b><small>Laporan Omzet</small></button>
+      <button type="button" class="role" data-id="081234567890" data-mode="pelanggan" style="--c:#10b981"><b>Pelanggan</b><small>Cek Cucian</small></button>
+    </div>
+
+    <form id="form" novalidate>
+      <div class="field">
+        <label class="label" for="user">Email / No. WhatsApp / Username</label>
+        <div class="input">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M6.2 18.5c1-2 3.3-3 5.8-3s4.8 1 5.8 3"/></svg>
+          <input id="user" type="text" value="kasir@laundrydigital.id" autocomplete="username">
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="label"><label for="pass">Kata Sandi</label><a href="#">Lupa Kata Sandi?</a></div>
+        <div class="input">
+          <svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <input id="pass" type="password" value="demo12345678" autocomplete="current-password">
+          <button type="button" id="toggle" aria-label="Tampilkan kata sandi">
+            <svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="remember">
+        <label><input type="checkbox" id="remember" checked> Ingat Saya di perangkat ini</label>
+        <small><i class="dot"></i> Terhubung Aman</small>
+      </div>
+
+      <div class="alert" id="alert" role="status"></div>
+
+      <button class="btn btn-primary" id="submit" type="submit">Masuk Sekarang <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+    </form>
+
+    <div class="or">ATAU MASUK CEPAT</div>
+    <button class="btn btn-wa" type="button" id="otp"><span class="wa-ic"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span> Masuk dengan OTP WhatsApp</button>
+
+    <p class="register">Belum bermitra atau belum punya akun? <a href="#">Hubungi Admin / Daftar</a></p>
+    <hr>
+    <div class="foot">
+      <span><svg viewBox="0 0 24 24" style="color:#0284c7"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg> Enkripsi Sertifikasi Keamanan SSL 256-bit</span>
+      <a href="https://wa.me/6281234567890" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 14v3a2 2 0 0 1-2 2h-2v-6h2a2 2 0 0 1 2 2zM3 14v3a2 2 0 0 0 2 2h2v-6H5a2 2 0 0 0-2 2z"/></svg> Butuh Bantuan? Hubungi CS WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const user = $('#user'), pass = $('#pass'), alertBox = $('#alert'), submit = $('#submit');
+const roles = [...document.querySelectorAll('.role')];
+const tabs = [...document.querySelectorAll('.tab')];
+
+function showAlert(msg, type) {
+  alertBox.textContent = msg;
+  alertBox.className = 'alert show ' + type;
+}
+
+function setRole(btn) {
+  roles.forEach(r => r.classList.toggle('active', r === btn));
+  user.value = btn.dataset.id;
+  pass.value = 'demo12345678';
+  setMode(btn.dataset.mode, false);
+  alertBox.className = 'alert';
+}
+
+function setMode(mode, resetRole = true) {
+  tabs.forEach(t => t.classList.toggle('active', t.dataset.mode === mode));
+  if (resetRole) {
+    const first = roles.find(r => r.dataset.mode === mode);
+    if (first) setRole(first);
+  }
+}
+
+roles.forEach(r => r.addEventListener('click', () => setRole(r)));
+tabs.forEach(t => t.addEventListener('click', () => setMode(t.dataset.mode)));
+$('#simulasi').addEventListener('click', (e) => { e.preventDefault(); setRole(roles[0]); });
+
+$('#toggle').addEventListener('click', () => {
+  const hidden = pass.type === 'password';
+  pass.type = hidden ? 'text' : 'password';
+  $('#toggle').setAttribute('aria-label', hidden ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+});
+
+$('#form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!user.value.trim() || !pass.value) {
+    showAlert('Isi email/No. WhatsApp/username dan kata sandi terlebih dahulu.', 'err');
+    return;
+  }
+  submit.disabled = true;
+  submit.firstChild.textContent = 'Memproses... ';
+  // TODO: ganti dengan request ke backend Anda, contoh:
+  // fetch('/api/login', { method: 'POST', headers: {'Content-Type':'application/json'},
+  //   body: JSON.stringify({ identifier: user.value, password: pass.value, remember: $('#remember').checked }) })
+  setTimeout(() => {
+    submit.disabled = false;
+    submit.firstChild.textContent = 'Masuk Sekarang ';
+    showAlert('Berhasil masuk (simulasi). Hubungkan ke backend untuk login sungguhan.', 'ok');
+  }, 900);
+});
+
+$('#otp').addEventListener('click', () => {
+  if (!user.value.trim()) { showAlert('Masukkan No. WhatsApp Anda terlebih dahulu.', 'err'); user.focus(); return; }
+  showAlert('Kode OTP akan dikirim ke WhatsApp ' + user.value + ' (simulasi).', 'ok');
+});
+</script>
+</body>
+</html>

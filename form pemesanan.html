@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout Pesanan - Laundry Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">▣</span>
+    <span class="brand-name">Laundry Digital<small>SMART FABRIC CARE</small></span>
+    <span class="brand-title">Checkout Pesanan</span>
+  </div>
+  <div class="top-right">
+    <span class="pill-green">⛨ 100% Pembayaran Aman &amp; Terenkripsi</span>
+    <span class="help">☺ Bantuan &amp; CS</span>
+    <span class="user"><i>AP</i> Anindya</span>
+  </div>
+</header>
+
+<nav class="steps">
+  <div class="steps-l"><span><b>1</b> Layanan &amp; Item</span><span><b class="off">2</b> Jadwal &amp; Kurir</span><span><b class="off">3</b> Pembayaran</span></div>
+  <div class="steps-r"><i class="dot"></i> SLOT PENJEMPUTAN EXPRESS SIAP (&lt; 30 MENIT)</div>
+</nav>
+
+<main class="wrap">
+
+  <section class="pkg">
+    <span class="pkg-ico">✓</span>
+    <div>
+      <div class="pkg-t">Cuci Komplit Kilat 6 Jam <span class="tag-blue">Diskon Platinum 10% Aktif</span></div>
+      <div class="pkg-s">Rp 14.000 / kg • Termasuk disinfeksi ozon higienis klinis, detergen biodegradable &amp; setrika uap presisi</div>
+    </div>
+    <button class="btn-ghost" type="button">⇄ Ganti Paket</button>
+  </section>
+
+  <section class="card">
+    <h2><b class="num">1</b>Layanan &amp; Perkiraan Bobot</h2>
+    <p class="sub">Pilih jenis pemrosesan dan perkiraan berat pakaian cucian Anda</p>
+    <hr>
+    <div class="row-between">
+      <div class="seg">
+        <label class="on"><input type="radio" name="jenis" checked> Paket Kiloan (6 Jam)</label>
+        <label><input type="radio" name="jenis"> Satuan Khusus</label>
+      </div>
+      <span class="pill-green2">◷ Estimasi selesai: Hari ini pukul 20:30 WIB</span>
+    </div>
+
+    <div class="weight">
+      <div>
+        <strong>Perkiraan Berat Cucian</strong>
+        <p>Sekitar <b class="blue">6-9 potong pakaian</b> harian. Timbangan digital akurat divalidasi kembali di outlet.</p>
+      </div>
+      <div class="stepper">
+        <button type="button" id="minus">−</button>
+        <div><input id="kg" value="4.0" readonly><small>KILOGRAM</small></div>
+        <button type="button" id="plus">+</button>
+      </div>
+    </div>
+
+    <h3>Perlakuan Tambahan &amp; Proteksi Higienis</h3>
+    <div class="opts">
+      <label class="opt on"><input type="checkbox" checked disabled><span class="chk"></span><span class="ot"><b>Anti-Bakteri &amp; Ozon</b><small>Sterilisasi 99.9%</small></span><em class="free">Gratis</em></label>
+      <label class="opt on"><input type="checkbox" checked disabled><span class="chk"></span><span class="ot"><b>Parfum Hypoallergenic</b><small>Lembut di kulit sensitif</small></span><em class="free">Gratis</em></label>
+      <label class="opt on"><input type="checkbox" id="spot" checked><span class="chk"></span><span class="ot"><b>Spotting Noda Membandel</b><small>Pembersihan presisi</small></span><em class="price">+Rp<br>5.000</em></label>
+      <label class="opt"><input type="checkbox" id="hanger"><span class="chk"></span><span class="ot"><b>Hanger &amp; Cover Khusus</b><small>Gantungan plastik debu</small></span><em class="price">+Rp<br>2.000/pcs</em></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><b class="num">2</b>Alamat &amp; Jadwal Penjemputan</h2>
+    <p class="sub">Data kontak penjemputan dan koordinat logistik kurir</p>
+    <hr>
+    <div class="two">
+      <div><label class="lbl">Nama Pemesan</label><div class="field">☺ <input value="Anindya Pratama"></div></div>
+      <div><div class="lbl-row"><label class="lbl">No. WhatsApp Aktif <span class="red">*</span></label><span class="ok">✓ Terverifikasi</span></div><div class="field">✆ <input value="0812-9844-3120"></div></div>
+    </div>
+
+    <div class="two mt">
+      <label class="mode on" data-mode="jemput"><input type="radio" name="mode" checked><span class="rd"></span><span><b>⛟ Kurir Jemput ke Alamat</b><small>Laundry bag steril disediakan gratis oleh kurir</small></span></label>
+      <label class="mode" data-mode="antar"><input type="radio" name="mode"><span class="rd"></span><span><b>▤ Antar Mandiri ke Outlet</b><small>Outlet Kemang Village Raya (Gratis Ongkir)</small></span></label>
+    </div>
+
+    <div class="addr">
+      <div>
+        <div class="lbl-row"><label class="lbl">Alamat Lengkap Penjemputan</label><a href="#" class="blue small">▯ Pilih Alamat Tersimpan</a></div>
+        <textarea rows="3">Apartemen Kemang Village, Tower Tiffany Lt. 12 #12A, Jl. Pangeran Antasari No.36, Mampang Prapatan, Jakarta Selatan 12150 (Catatan: Titip di lobi resepsionis tower)</textarea>
+      </div>
+      <div class="map">
+        <div class="map-top"><span>⌖ Kemang, Jaksel</span><span class="gps">Akurasi GPS</span></div>
+        <div class="map-c"><i>⌖</i><b>Tower Tiffany, Kemang</b><small>Jarak ke Outlet: 1.2 KM (5 Menit)</small></div>
+        <button type="button" class="map-btn">Ubah Pin Lokasi Peta</button>
+      </div>
+    </div>
+
+    <h3 class="mt">Pilih Slot Penjemputan Kurir</h3>
+    <div class="slots">
+      <button type="button" class="slot on"><small>Kilat Siap Hari Ini</small><b>14:00 - 15:00</b><span>Prioritas Express<br><u>(Slot Siap)</u></span><i>⚡</i></button>
+      <button type="button" class="slot"><small>Sore Hari Ini</small><b>16:00 - 17:00</b><span class="g">Tersedia Kurir<br>Reguler</span><i>◷</i></button>
+      <button type="button" class="slot"><small>Besok Pagi (25 Mei)</small><b>09:00 - 10:00</b><span class="g">Pagi Tenang</span><i>☀</i></button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="row-between">
+      <div><h2><b class="num">3</b>Catatan Pakaian &amp; Identifikasi Noda</h2><p class="sub">Tandai pakaian khusus, bernoda atau rawan luntur agar dicuci aman terpisah</p></div>
+      <span class="tag-blue2">▣ 1 Foto Bukti Terlampir</span>
+    </div>
+
+    <div class="photo-box">
+      <div class="row-between"><b class="blue small">▣ Foto Bukti Kondisi Fisik &amp; Noda Awal</b><span class="pill-green3">● Bukti Kondisi Tercatat DFD 1.2</span></div>
+      <div class="photos">
+        <div class="drop"><i>☁</i><b>Klik atau seret foto pakaian bermasalah/noda di sini</b><small>Maksimal 3 foto (JPG, PNG hingga 5MB) untuk rekam jejak kondisi awal</small></div>
+        <div class="thumb" id="thumb"><button type="button" id="rmPhoto">✕</button><div class="cap"><b>Noda Kerah Kemeja</b><small>◔ Terunggah • Bukti Noda Awal</small></div></div>
+        <div class="add-photo">▣<br>+ Tambah Foto</div>
+      </div>
+    </div>
+
+    <div class="row-between mt"><h3 class="m0">Daftar Pakaian Terdata (<span id="count">7</span> Pcs)</h3><small class="g">Pemisahan otomatis terintegrasi sistem</small></div>
+    <div class="items" id="items">
+      <div class="item"><span>☺ Kemeja Putih Formal (2 pcs)</span><em class="safe">Warna Aman</em><button type="button" class="x">✕</button></div>
+      <div class="item warn"><span>◈ Batik Tulis Sutra (1 pcs) <b class="red xs">• Luntur</b></span><em class="risk">Rawan Luntur (Dipisah)</em><button type="button" class="x">✕</button></div>
+      <div class="item"><span>♙ Kaos Polos Hitam &amp; Abu (3 pcs)</span><em class="safe">Warna Aman</em><button type="button" class="x">✕</button></div>
+      <div class="item warn"><span>◈ Celana Jeans Raw Indigo (1 pcs) <b class="red xs">• Luntur</b></span><em class="risk">Rawan Luntur (Dipisah)</em><button type="button" class="x">✕</button></div>
+    </div>
+    <div class="add-row">
+      <input id="newItem" placeholder="Tambah item pakaian lainnya (cth: Rok Tenun Sutra)...">
+      <label class="red small"><input type="checkbox" id="newLuntur"> Tandai Luntur</label>
+      <button type="button" class="btn-primary sm" id="addItem">+ Tambah Item</button>
+    </div>
+
+    <h3 class="mt">Instruksi Tambahan untuk Tim Operasional (Opsional)</h3>
+    <textarea rows="3">Kemeja putih mohon dicuci terpisah. Fokus spotting noda kopi di kerah kanan depan.</textarea>
+  </section>
+
+  <section class="card">
+    <div class="row-between"><h2 class="m0">▤ Rincian Pembayaran</h2><small class="g">#DFD-20250524</small></div>
+    <div class="sum">
+      <div><span id="subLabel">Subtotal Cucian (4.0 Kg × Rp 14.000)</span><b id="sub">Rp 56.000</b></div>
+      <div id="rowSpot"><span>Tambahan Spotting Noda</span><b id="spotV">Rp 5.000</b></div>
+      <div id="rowHanger" hidden><span>Hanger &amp; Cover Khusus</span><b id="hangerV">Rp 0</b></div>
+      <div><span>Ongkos Kirim Antar-Jemput</span><b><s class="g">Rp 10.000</s> Rp 0 (Gratis)</b></div>
+      <div><span>Diskon Promo Member</span><b id="disc">-Rp 5.600</b></div>
+    </div>
+    <div class="total"><div><b>Total Pembayaran</b><small class="save" id="save">Hemat Rp 5.600</small></div><strong id="total">Rp 55.400</strong></div>
+  </section>
+
+  <section class="card pay">
+    <div class="row-between"><h2 class="m0">▭ Pilihan Metode Pembayaran</h2><small class="g">Semua transaksi aman terverifikasi</small></div>
+    <div class="pays">
+      <label class="pm on" data-name="QRIS Instan"><input type="radio" name="pay" checked><span class="rd"></span><span><b>QRIS Instan <em class="free">Bebas Biaya</em></b><small>BCA, GoPay, OVO, Dana, ShopeePay</small></span><i>▦</i></label>
+      <label class="pm" data-name="Virtual Account"><input type="radio" name="pay"><span class="rd"></span><span><b>Virtual Account Bank</b><small>BCA, Mandiri, BNI, BRI (Auto check)</small></span><i>⌂</i></label>
+      <label class="pm" data-name="COD"><input type="radio" name="pay"><span class="rd"></span><span><b>Bayar Tunai ke Kurir (COD)</b><small>Bayar saat penjemputan cucian</small></span><i>▭</i></label>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div><b class="blue">✿ Smart Fabric Care</b><p>Platform perawatan busana berstandar higienis klinis, teknologi ozon desinfektan, dan presisi pelacakan digital terintegrasi DFD outlet.</p></div>
+    <div><h4>Standar &amp; Sertifikasi Keamanan</h4><p class="gt">⛨ ISO 22196 Antimicrobial Certified</p><p class="bt">▣ SSL 256-Bit Encrypted Payment</p></div>
+    <div><h4>Jaminan Kepuasan Pelanggan</h4><p class="gt">✓ Garansi Cuci Ulang 100% Gratis</p><p class="bt">◷ Jaminan Tepat Waktu Kilat 6 Jam</p></div>
+    <div><h4>Hubungi Customer Service</h4><p class="bt">✆ 0800 1-HYGIENE (Bebas Pulsa)</p><p class="bt">▤ WhatsApp Admin: 0811 9988-771</p></div>
+  </div>
+  <div class="foot-bot"><span>© 2025 Laundry Digital Indonesia &amp; Fabric Care Technologies. Hak Cipta Dilindungi.</span><span>Kebijakan Higienitas &nbsp; Ketentuan Layanan &nbsp; Privasi Transaksi</span></div>
+</footer>
+
+<div class="bar">
+  <div class="bar-l"><i class="dot"></i> Metode: <span class="tag-blue3" id="barMethod">QRIS Instan <em class="free">Bebas Biaya</em></span><span class="sep">⛨ 100% Garansi Higienis &amp; Aman</span></div>
+  <div class="bar-r">
+    <div class="bar-t"><small>Total Pembayaran:</small> <strong id="barTotal">Rp 55.400</strong><br><s id="barOld">Rp 61.000</s> <span class="save" id="barSave">Hemat Rp 5.600</span></div>
+    <button type="button" class="btn-primary" id="confirm">Konfirmasi Pesanan →</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
